@@ -1,0 +1,70 @@
+import { useEffect, useState } from "react"
+import axios from "axios"
+import "./Tasks.css"
+
+function Tasks() {
+    const [tasks,setTasks]=useState([])
+    const [loading, setLoading]=useState(true)
+    const [error, setError]=useState("")
+    useEffect(()=>{
+        getTasks();
+    },[])
+    async function getTasks() {
+        try {
+            setLoading(true)
+            const response = await axios.get("http://127.0.0.1:8000/tasks")
+            setTasks(response.data)
+            setError("")
+        } catch(error) {
+            setError("Unable to connect to the server.")
+        } finally {
+            setLoading(false)
+        }
+    }
+
+    if (loading) {
+        return <h2>Loading tasks...</h2>
+    }
+    if (error) {
+        return <h2>{error}</h2>
+    }
+
+    return (
+    <div className="tasks-container">
+        <h1>Team Task Board</h1>
+        {tasks.length === 0 ? (
+            <p>No tasks available</p>
+        ) : (
+            tasks.map((task) => (
+                <div
+                    key={task.id}
+                    className="task-card">
+                    <h2>{task.title}</h2>
+                    <p>
+                        <strong>Description:</strong> {task.description}
+                    </p>
+                    <p>
+                        <strong>Status:</strong> {" "}
+                        <span
+                            className={
+                                task.status.toLowerCase() === "todo"
+                                ? "status todo" :
+                                task.status.toLowerCase() === "in progress"
+                                ? "status in-progress" :
+                                "status done"
+                            }>
+                              {task.status}  
+                        </span>
+                    </p>
+                    <p>
+                        <strong>Assigned To:</strong> {task.assigned_to}
+                    </p>
+                    <p>
+                        <strong>Due Date:</strong> {task.due_date}
+                    </p>
+                </div>
+            ))
+        )}
+    </div>
+)}
+export default Tasks

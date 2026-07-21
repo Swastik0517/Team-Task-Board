@@ -1,0 +1,55 @@
+.tasks-container{
+    width:90%;
+    max-width:1200px;
+    margin:40px auto;
+}
+
+.tasks-container h1{
+    text-align:center;
+    margin-bottom:30px;
+    font-size:40px;
+}
+
+.task-card{
+    background:white;
+    border-radius:12px;
+    padding:20px;
+    margin-bottom:20px;
+    box-shadow:0 4px 10px rgba(0,0,0,0,1);
+    transition:0.3s;
+}
+
+.task-card:hover{
+    transform:translateY(-5px);
+}
+
+.task-card h2{
+    color:#0d6efd;
+    margin-bottom:15px;
+}
+
+.task-card p{
+    margin:10px 0;
+    font-size:17px;
+}
+
+.status{
+    padding:6px 12px;
+    border-radius:20px;
+    font-weight:bold;
+}
+
+.todo{
+    background:#f8d7da;
+    color:#842029;
+}
+
+.in-progress{
+    background:#fff3cd;
+    color:#664d03;
+}
+
+.done{
+    background:#d1e7dd;
+    color:#0f5132;
+}

@@ -1,0 +1,113 @@
+.dashboard-container{
+    width:90%;
+    max-width:1200px;
+    margin:40px auto;
+}
+
+.dashboard-header{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.dashboard-header h1{
+    font-size:42px;
+    margin-bottom:10px;
+}
+
+.dashboard-header p{
+    font-size:20px;
+    color:#666;
+}
+
+.stats-grid{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:25px;
+    margin-bottom:40px;
+}
+
+.stat-card{
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    text-align:center;
+    box-shadow:0 4px 12px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+
+.stat-card:hover{
+    transform:translateY(-5px);
+}
+
+.card-icon{
+    font-size:45px;
+    color:#0d6efd;
+    margin-bottom:15px;
+}
+
+.stat-card h3{
+    margin-bottom:10px;
+    color:#555;
+}
+
+.stat-card h2{
+    font-size:34px;
+    color:#222;
+}
+
+.recent-tasks{
+    background:white;
+    text-align:center;
+    padding:30px;
+    border-radius:12px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.1);
+}
+
+.recent-tasks h2{
+    margin-bottom:20px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    background:#0d6efd;
+    color:white;
+    padding:15px;
+}
+
+td{
+    padding:15px;
+    border-bottom:1px solid #ddd;
+}
+
+tr:hover{
+    background:#f4f8ff;
+}
+
+.dashboard-button{
+    margin-top:30px;
+    text-align:center;
+}
+
+.dashboard-button button{
+    padding:15px 30px;
+    font-size:18px;
+    border:none;
+    border-radius:8px;
+    background:#0d6efd;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.dashboard-button button:hover{
+    background:#0b5ed7;
+}
+
+.recent-tasks th,
+.recent-tasks td {
+    border:1px solid #d6d6d6
+}
