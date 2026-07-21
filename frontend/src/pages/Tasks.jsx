@@ -29,42 +29,69 @@ function Tasks() {
         return <h2>{error}</h2>
     }
 
+    const todoTasks = tasks.filter((task) => task.status.toLowerCase()==="todo")
+    const inProgressTasks = tasks.filter((task) => task.status.toLowerCase()==="in progress")
+    const doneTasks = tasks.filter((task) => task.status.toLowerCase()==="done")
+
     return (
-    <div className="tasks-container">
-        <h1>Team Task Board</h1>
-        {tasks.length === 0 ? (
-            <p>No tasks available</p>
-        ) : (
-            tasks.map((task) => (
-                <div
-                    key={task.id}
-                    className="task-card">
-                    <h2>{task.title}</h2>
-                    <p>
-                        <strong>Description:</strong> {task.description}
-                    </p>
-                    <p>
-                        <strong>Status:</strong> {" "}
-                        <span
-                            className={
-                                task.status.toLowerCase() === "todo"
-                                ? "status todo" :
-                                task.status.toLowerCase() === "in progress"
-                                ? "status in-progress" :
-                                "status done"
-                            }>
-                              {task.status}  
-                        </span>
-                    </p>
-                    <p>
-                        <strong>Assigned To:</strong> {task.assigned_to}
-                    </p>
-                    <p>
-                        <strong>Due Date:</strong> {task.due_date}
-                    </p>
+        <div className="tasks-container">
+            <h1>Team Task Board</h1>
+            <div className="kanban-board">
+                <div className="kanban-column">
+                    <h2>Todo</h2>
+                    {todoTasks.map((task) => (
+                        <div key={task.id} className="task-card">
+                            <h3>{task.title}</h3>
+                            <p>
+                                <strong>Description:</strong> {task.description}
+                            </p>
+                            <p>
+                                <strong>Assigned to:</strong> {task.assigned_to}
+                            </p>
+                            <p>
+                                <strong>Due Date:</strong> {task.due_date}
+                            </p>
+                        </div>     
+                    ))}
                 </div>
-            ))
-        )}
-    </div>
-)}
+
+                <div className="kanban-column">
+                    <h2>In Progress</h2>
+                    {inProgressTasks.map((task) => (
+                        <div key={task.id} className="task-card">
+                            <h3>{task.title}</h3>
+                            <p>
+                                <strong>Description:</strong> {task.description}
+                            </p>
+                            <p>
+                                <strong>Assigned to:</strong> {task.assigned_to}
+                            </p>
+                            <p>
+                                <strong>Due Date:</strong> {task.due_date}
+                            </p>
+                        </div>     
+                    ))}
+                </div>
+
+                <div className="kanban-column">
+                    <h2>Done</h2>
+                    {doneTasks.map((task) => (
+                        <div key={task.id} className="task-card">
+                            <h3>{task.title}</h3>
+                            <p>
+                                <strong>Description:</strong> {task.description}
+                            </p>
+                            <p>
+                                <strong>Assigned to:</strong> {task.assigned_to}
+                            </p>
+                            <p>
+                                <strong>Due Date:</strong> {task.due_date}
+                            </p>
+                        </div>     
+                    ))}
+                </div>
+            </div>
+        </div>
+    )
+}
 export default Tasks
