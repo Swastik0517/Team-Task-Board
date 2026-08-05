@@ -8,7 +8,9 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://localhost:5173",
-        "https://team-task-board-two.vercel.app",],
+        "https://team-task-board-two.vercel.app",
+        "https://team-task-board-git-main-swastik518.vercel.app",
+        "https://team-task-board-r88lx67x9-swastik518.vercel.app",],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
