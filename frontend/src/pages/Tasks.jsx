@@ -21,6 +21,20 @@ function Tasks() {
             setLoading(false)
         }
     }
+    async function updateTaskStatus(task, newStatus) {
+    try {
+        await axios.put(
+            `http://127.0.0.1:8000/tasks/${task.id}`,
+            {
+                ...task,
+                status: newStatus
+            }
+        )
+        getTasks()
+    } catch (error) {
+        alert("Unable to update task.")
+        }
+    }
 
     if (loading) {
         return <h2>Loading tasks...</h2>
@@ -51,6 +65,18 @@ function Tasks() {
                             <p>
                                 <strong>Due Date:</strong> {task.due_date}
                             </p>
+
+                            <div className="task-buttons">
+                                <button
+                                    className="start-btn"
+                                    onClick={() => updateTaskStatus(task, "In Progress")}
+                                >
+                                    Start
+                                </button>
+                                <button className="complete-btn" disabled>
+                                    Complete
+                                </button>
+                            </div>
                         </div>     
                     ))}
                 </div>
@@ -69,6 +95,19 @@ function Tasks() {
                             <p>
                                 <strong>Due Date:</strong> {task.due_date}
                             </p>
+
+                            <div className="task-buttons">
+                                <button 
+                                    className="back-btn"
+                                    onClick={() => updateTaskStatus(task, "Todo")}>
+                                    Back
+                                </button>
+                                <button 
+                                    className="complete-btn"
+                                    onClick={() => updateTaskStatus(task, "Done")}>
+                                    Complete
+                                </button>
+                            </div>
                         </div>     
                     ))}
                 </div>
@@ -87,6 +126,16 @@ function Tasks() {
                             <p>
                                 <strong>Due Date:</strong> {task.due_date}
                             </p>
+                            <div className="task-buttons">
+                                <button 
+                                    className="reopen-btn"
+                                    onClick={() => updateTaskStatus(task, "In Progress")}>
+                                    Reopen
+                                </button>
+                                <button className="completed-btn" disabled>
+                                    Completed
+                                </button>
+                            </div>
                         </div>     
                     ))}
                 </div>
