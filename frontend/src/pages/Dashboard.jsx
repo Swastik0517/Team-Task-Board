@@ -17,8 +17,8 @@ function Dashboard() {
         try{
             setLoading(true)
             const [usersResponse,tasksResponse] = await Promise.all([
-                axios.get("http://127.0.0.1:8000/users"),
-                axios.get("http://127.0.0.1:8000/tasks")
+                axios.get("https://team-task-board-iwge.onrender.com/users"),
+                axios.get("https://team-task-board-iwge.onrender.com/tasks")
             ])
             setUsers(usersResponse.data)
             setTasks(tasksResponse.data)

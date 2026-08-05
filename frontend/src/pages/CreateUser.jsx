@@ -14,7 +14,7 @@ function CreateUser() {
     const onSubmit = async (data) => {
         try {
             const response = await axios.post(
-                "http://127.0.0.1:8000/users",
+                "https://team-task-board-iwge.onrender.com/users",
                 {
                     ...data,
                     id: Number(data.id)

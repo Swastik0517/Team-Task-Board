@@ -12,7 +12,7 @@ function Tasks() {
     async function getTasks() {
         try {
             setLoading(true)
-            const response = await axios.get("http://127.0.0.1:8000/tasks")
+            const response = await axios.get("https://team-task-board-iwge.onrender.com/tasks")
             setTasks(response.data)
             setError("")
         } catch(error) {
@@ -24,7 +24,7 @@ function Tasks() {
     async function updateTaskStatus(task, newStatus) {
     try {
         await axios.put(
-            `http://127.0.0.1:8000/tasks/${task.id}`,
+            `https://team-task-board-iwge.onrender.com/tasks/${task.id}`,
             {
                 ...task,
                 status: newStatus
