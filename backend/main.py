@@ -6,7 +6,9 @@ from data import users, tasks
 app = FastAPI()
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=[
+        "http://localhost:5173",
+        "https://team-task-board-two.vercel.app",],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
